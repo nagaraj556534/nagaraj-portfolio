@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nagaraj M — Web &amp; Android App Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#1E2BFF',
+              dark: '#1420D6',
+              soft: '#EEF0FF',
+            },
+            surface: {
+              outer: '#F5F5F7',
+              card: '#FFFFFF',
+            },
+            ink: {
+              primary: '#111111',
+              secondary: '#666666',
+              muted: '#8E8E93',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --color-primary: #1E2BFF;
+      --color-primary-hover: #1420D6;
+      --color-surface: #F5F5F7;
+      --color-ink: #111111;
+      --color-muted: #666666;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Calm, natural Framer-style lanyard drop + gentle pendulum settle */
+    @keyframes lanyardDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-95px) rotate(-2.4deg);
+      }
+      38% {
+        opacity: 1;
+        transform: translateY(10px) rotate(1.6deg);
+      }
+      62% {
+        opacity: 1;
+        transform: translateY(-4px) rotate(-0.9deg);
+      }
+      82% {
+        opacity: 1;
+        transform: translateY(1.5px) rotate(0.35deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    .lanyard-animate {
+      animation: lanyardDrop 2.4s cubic-bezier(0.25, 0.85, 0.35, 1) both;
+      transform-origin: 50% 0%;
+      will-change: transform, opacity;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lanyard-animate:hover {
+      transform: rotate(0.8deg);
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toolkit-fill {
+      width: 0%;
+      transition: width 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .framer-card-shadow {
+      box-shadow: 0 2px 12px rgba(17, 17, 17, 0.04), 0 12px 32px rgba(17, 17, 17, 0.04);
+    }
+
+    /* Framer-style smooth feathered image edges + hover zoom */
+    .project-shot-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 92%, transparent 100%),
+                          linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 92%, transparent 100%),
+                  linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .project-shot-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .project-card-stage:hover .project-shot-img {
+      transform: scale(1.06);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lanyard-animate,
+      .marquee-track {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .toolkit-fill,
+      .accordion-panel {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#111111] selection:bg-[#1E2BFF] selection:text-white">
+
+  <main class="w-full max-w-[920px] mx-auto px-4 sm:px-8 pb-28">
+
+    <!-- =========================================================
+         1. HERO SECTION — FULL-SCALE HANGING LANYARD ID CARD
+         ========================================================= -->
+    <section id="hero" class="flex flex-col items-center pt-0 pb-20 sm:pb-28">
+      <div class="lanyard-animate flex flex-col items-center w-full max-w-[600px]">
+        <!-- Royal Blue Lanyard Strap (Anchored seamlessly above top edge for spring bounce) -->
+        <div class="relative shadow-sm flex items-end justify-center shrink-0" style="width: 64px; height: 234px; margin-top: -160px; background: linear-gradient(180deg, #1622E8 0%, #2434FF 100%);">
+          <div class="w-[1px] h-full bg-white/15 absolute left-3"></div>
+          <div class="w-[1px] h-full bg-white/15 absolute right-3"></div>
+        </div>
+
+        <!-- Chunky Matte Black Clip Assembly (Matches Reference) -->
+        <div class="flex flex-col items-center -mt-1 z-10">
+          <div class="w-20 rounded-xl bg-[#18181B] shadow-md" style="height: 44px;"></div>
+          <div class="w-9 rounded-b-lg bg-[#18181B] -mt-1" style="height: 26px;"></div>
+        </div>
+
+        <!-- Outer Gray Lanyard Badge Frame -->
+        <div class="w-full bg-[#F5F5F7] rounded-[42px] p-3.5 sm:p-4 -mt-9 pt-8 relative border border-black/[0.045]">
+          <!-- Badge Punch Slot -->
+          <div class="w-20 h-3.5 bg-white rounded-full mx-auto mb-5 shadow-inner border border-black/[0.05]"></div>
+
+          <!-- Inner White Card -->
+          <div class="bg-white rounded-[32px] px-6 py-8 sm:px-11 sm:py-11 text-center border border-black/[0.03] framer-card-shadow">
+            <!-- Clean Circular Portrait Photo (NO Blue Ring — Matches Reference) -->
+            <div class="flex justify-center mb-6">
+              <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-[#F5F5F7] shadow-sm">
+                <img src="./assets/nagaraj-avatar.jpg" alt="Nagaraj M" class="w-full h-full object-cover object-center" />
+              </div>
+            </div>
+
+            <!-- Name & Role -->
+            <h1 class="font-display text-3xl sm:text-[31px] font-semibold tracking-[-0.02em] text-[#111111]">
+              Nagaraj M
+            </h1>
+            <p class="text-lg sm:text-[18px] font-medium text-[#666666] mt-1.5">
+              Web &amp; Android App Developer
+            </p>
+
+            <!-- 4 REAL Official Multi-Color Brand Logos (No Boxes — Matches Reference) -->
+            <div class="flex items-center justify-center gap-5 sm:gap-6 mt-5 mb-9" aria-label="Core technologies: React, Next.js, Android, WordPress">
+              <!-- React Official Logo -->
+              <svg viewBox="-11.5 -10.23174 23 20.46348" class="w-7 h-7 sm:w-8 sm:h-8" role="img" aria-label="React">
+                <title>React</title>
+                <circle cx="0" cy="0" r="2.05" fill="#61DAFB"/>
+                <g stroke="#61DAFB" stroke-width="1" fill="none">
+                  <ellipse rx="11" ry="4.2"/>
+                  <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
+                  <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+                </g>
+              </svg>
+
+              <!-- Next.js Official Logo -->
+              <svg viewBox="0 0 180 180" class="w-7 h-7 sm:w-8 sm:h-8" role="img" aria-label="Next.js">
+                <title>Next.js</title>
+                <mask id="heroNextMask" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180" style="mask-type:alpha">
+                  <circle cx="90" cy="90" r="90" fill="#000"/>
+                </mask>
+                <g mask="url(#heroNextMask)">
+                  <circle cx="90" cy="90" r="90" fill="#000"/>
+                  <path d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="url(#heroNextGrad1)"/>
+                  <rect x="115" y="54" width="12" height="72" fill="url(#heroNextGrad2)"/>
+                </g>
+                <defs>
+                  <linearGradient id="heroNextGrad1" x1="109" y1="116.5" x2="144.5" y2="160.5" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="white"/>
+                    <stop offset="1" stop-color="white" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="heroNextGrad2" x1="121" y1="54" x2="120.799" y2="106.875" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="white"/>
+                    <stop offset="1" stop-color="white" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <!-- Android Official Robot Head Logo -->
+              <svg viewBox="0 0 24 24" class="w-7 h-7 sm:w-8 sm:h-8" role="img" aria-label="Android">
+                <title>Android</title>
+                <path fill="#3DDC84" d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+              </svg>
+
+              <!-- WordPress Official Logo -->
+              <svg viewBox="0 0 24 24" class="w-7 h-7 sm:w-8 sm:h-8" role="img" aria-label="WordPress">
+                <title>WordPress</title>
+                <path fill="#21759B" d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zM3.443 12c0-1.26.277-2.455.769-3.532l4.234 11.601C5.533 18.655 3.443 15.568 3.443 12zM12 20.557c-.841 0-1.651-.124-2.419-.349l2.571-7.468 2.633 7.213c.017.042.039.078.062.113-.905.317-1.874.491-2.847.491zm1.178-12.561c.516-.027.981-.082.981-.082.462-.055.408-.734-.055-.707 0 0-1.388.109-2.285.109-.842 0-2.257-.109-2.257-.109-.462-.027-.517.679-.054.707 0 0 .438.055.899.082l1.336 3.662-1.877 5.627-3.124-9.289c.517-.027.981-.082.981-.082.462-.055.407-.734-.055-.707 0 0-1.388.109-2.285.109-.161 0-.35-.005-.552-.012C6.342 5.017 8.99 3.443 12 3.443c2.226 0 4.253.851 5.776 2.244-.037-.002-.072-.007-.111-.007-.842 0-1.439.734-1.439 1.522 0 .707.408 1.305.842 2.012.326.571.707 1.305.707 2.365 0 .734-.282 1.585-.653 2.773l-.856 2.86-3.088-9.216zm4.035 10.677l2.604-7.528c.486-1.216.649-2.189.649-3.058 0-.314-.021-.605-.058-.877.673 1.227 1.057 2.634 1.057 4.132 0 3.128-1.678 5.864-4.252 7.331z"/>
+              </svg>
+            </div>
+
+            <!-- Huge Bold Statement Headline (Matches Reference Scale) -->
+            <p class="font-display text-3xl sm:text-[31px] font-bold leading-[1.18] tracking-[-0.03em] text-[#111111] mb-10 max-w-[540px] mx-auto">
+              I Build Fast Web Apps, Custom WordPress Platforms, and Published Android Apps.
+            </p>
+
+            <!-- Signature Framer Blue Pill CTA with Right White Circle Arrow -->
+            <div class="flex justify-center">
+              <a href="https://wa.me/917373107018" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-between gap-5 bg-[#1E2BFF] hover:bg-[#1420D6] text-white font-semibold text-base sm:text-lg pl-8 pr-2 py-2 rounded-full shadow-[0_12px_28px_rgba(30,43,255,0.3)] transition-all hover:-translate-y-0.5 active:translate-y-0 min-h-[54px]">
+                <span>Let's Connect! WhatsApp</span>
+                <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                  <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                </span>
+              </a>
+            </div>
+
+            <!-- Social Quick Links -->
+            <div class="flex flex-wrap items-center justify-center gap-5 mt-6 text-sm font-medium text-[#666666]">
+              <a href="https://github.com/nagaraj556534" target="_blank" rel="noopener noreferrer" class="hover:text-[#1E2BFF] transition-colors inline-flex items-center gap-1.5">
+                <i data-lucide="github" class="w-4 h-4"></i> GitHub
+              </a>
+              <span class="text-black/20">&bull;</span>
+              <a href="https://www.linkedin.com/in/nagaraj-m-dev" target="_blank" rel="noopener noreferrer" class="hover:text-[#1E2BFF] transition-colors inline-flex items-center gap-1.5">
+                <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+              </a>
+              <span class="text-black/20">&bull;</span>
+              <a href="https://play.google.com/store/apps/developer?id=Jara+Apps+M-NAGA" target="_blank" rel="noopener noreferrer" class="hover:text-[#1E2BFF] transition-colors inline-flex items-center gap-1.5">
+                <i data-lucide="play" class="w-4 h-4"></i> Google Play
+              </a>
+            </div>
+
+            <!-- Divider + Availability Footer -->
+            <div class="mt-7 pt-6 border-t border-black/[0.06] flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base text-[#666666]">
+              <span>Salem, Tamil Nadu &ndash;</span>
+              <span class="inline-flex items-center gap-2 font-semibold text-[#16A34A]">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#16A34A]"></span>
+                Available worldwide.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. BRANDS & CLIENT LOGOS MARQUEE (REAL RBH + ACREBUS LOGOS)
+         ========================================================= -->
+    <section aria-label="Brands and clients worked with" class="reveal py-8 sm:py-10 mb-16 sm:mb-24 max-w-[760px] mx-auto">
+      <p class="text-center text-sm sm:text-base font-medium text-[#666666] mb-7">
+        Proudly worked with:
+      </p>
+      <div class="marquee-wrap relative overflow-hidden py-3">
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-28 bg-gradient-to-r from-white to-transparent z-10"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-28 bg-gradient-to-l from-white to-transparent z-10"></div>
+
+        <div class="marquee-track items-center gap-14 sm:gap-20">
+          <!-- Set 1 -->
+          <div class="flex items-center gap-14 sm:gap-20 shrink-0">
+            <img src="./assets/rbh-logo.png" alt="RBH Technology" class="h-10 sm:h-12 w-auto object-contain" />
+            <img src="./assets/acrebus-logo.png" alt="AcreBUS" class="h-8 sm:h-10 w-auto object-contain" />
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Thirumana Maalai</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Stay Booking Portal</span>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Jara Apps M-NAGA</span>
+          </div>
+          <!-- Set 2 -->
+          <div class="flex items-center gap-14 sm:gap-20 shrink-0" aria-hidden="true">
+            <img src="./assets/rbh-logo.png" alt="" class="h-10 sm:h-12 w-auto object-contain" />
+            <img src="./assets/acrebus-logo.png" alt="" class="h-8 sm:h-10 w-auto object-contain" />
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Thirumana Maalai</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Stay Booking Portal</span>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Jara Apps M-NAGA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. MY LATEST PROJECTS (FRAMER SHOWCASE CARDS + REAL SCREENSHOTS)
+         ========================================================= -->
+    <section id="projects" class="mb-20 sm:mb-24 max-w-[740px] mx-auto">
+      <div class="reveal text-center mb-12 sm:mb-14">
+        <h2 class="font-display text-4xl sm:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.1] text-[#111111]">
+          My Latest Projects
+        </h2>
+        <p class="text-base sm:text-lg text-[#666666] mt-3">
+          Live web platforms, WordPress systems, and published Google Play apps.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-10 sm:gap-12">
+
+        <!-- 1. RBH Technology -->
+        <article class="reveal flex flex-col items-center">
+          <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1E3A8A] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
+            <div class="project-shot-wrap shadow-2xl">
+              <img src="./assets/proj-rbh.jpg" alt="RBH Technology Website" class="project-shot-img w-full h-auto block object-cover" />
+            </div>
+
+            <!-- Overlaid White Bottom Pill Bar (Exact Framer Style) -->
+            <div class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 bg-white/95 backdrop-blur-md rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg border border-black/[0.05]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#F5F5F7] p-2 flex items-center justify-center shrink-0 border border-black/[0.06]">
+                  <img src="./assets/rbh-logo.png" alt="RBH" class="w-full h-full object-contain" />
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-[#111111] truncate">
+                    RBH Technology Website &amp; CMS
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#666666] line-clamp-2 mt-0.5">
+                    Corporate agency platform with Strapi 5 headless CMS, fast MySQL APIs, caching, and dynamic SEO sitemaps.
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-project-id="rbh-cms" aria-label="View RBH Technology details" class="w-11 h-11 rounded-full bg-[#F5F5F7] hover:bg-[#1E2BFF] text-[#111111] hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <a href="https://rbhtechnology.com" target="_blank" rel="noopener noreferrer" class="mt-5 group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+            <span>Visit RBH Technology</span>
+            <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </article>
+
+        <!-- 2. AcreBUS Landing Page -->
+        <article class="reveal flex flex-col items-center">
+          <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#DBEAFE] via-[#E0F2FE] to-[#FEF3C7] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
+            <div class="project-shot-wrap shadow-2xl">
+              <img src="./assets/proj-acrebus.jpg" alt="AcreBUS Landing Page" class="project-shot-img w-full h-auto block object-cover" />
+            </div>
+
+            <div class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 bg-white/95 backdrop-blur-md rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg border border-black/[0.05]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#FEF3C7]/70 p-2 flex items-center justify-center shrink-0 border border-black/[0.06]">
+                  <img src="./assets/acrebus-logo.png" alt="AcreBUS" class="w-full h-full object-contain" />
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-[#111111] truncate">
+                    AcreBUS Landing Page &amp; Analytics
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#666666] line-clamp-2 mt-0.5">
+                    Conversion-focused React landing page with UTM tracking, Meta Pixel, Google Analytics, and direct WhatsApp lead flows.
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-project-id="acrebus" aria-label="View AcreBUS Landing Page details" class="w-11 h-11 rounded-full bg-[#F5F5F7] hover:bg-[#1E2BFF] text-[#111111] hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <a href="https://acrebus.com/advertise-property" target="_blank" rel="noopener noreferrer" class="mt-5 group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+            <span>Visit AcreBUS Landing Page</span>
+            <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </article>
+
+        <!-- 3. Published Android Apps -->
+        <article class="reveal flex flex-col items-center">
+          <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#DCFCE7] via-[#E0F2FE] to-[#EEF2FF] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
+            <div class="project-shot-wrap shadow-2xl">
+              <img src="./assets/proj-android.jpg" alt="Jara Apps M-NAGA Google Play Apps" class="project-shot-img w-full h-auto block object-cover" />
+            </div>
+
+            <div class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 bg-white/95 backdrop-blur-md rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg border border-black/[0.05]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#DCFCE7] flex items-center justify-center shrink-0 border border-black/[0.06]">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true">
+                    <path fill="#3DDC84" d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-[#111111] truncate">
+                    Published Android Apps (Jara Apps M-NAGA)
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#666666] line-clamp-2 mt-0.5">
+                    Utility apps (Video to Audio Converter, All Data Recovery) and games (Hexa Blast, Marble Blast) live on Google Play.
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-project-id="android-apps" aria-label="View Published Android Apps details" class="w-11 h-11 rounded-full bg-[#F5F5F7] hover:bg-[#1E2BFF] text-[#111111] hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <a href="https://play.google.com/store/apps/developer?id=Jara+Apps+M-NAGA" target="_blank" rel="noopener noreferrer" class="mt-5 group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+            <span>View Google Play Profile</span>
+            <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </article>
+
+        <!-- 4. Thirumana Maalai -->
+        <article class="reveal flex flex-col items-center">
+          <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#FB7185] via-[#F43F5E] to-[#A855F7] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
+            <div class="project-shot-wrap shadow-2xl">
+              <img src="./assets/proj-thirumana.jpg" alt="Thirumana Maalai Matrimonial Website" class="project-shot-img w-full h-auto block object-cover" />
+            </div>
+
+            <div class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 bg-white/95 backdrop-blur-md rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg border border-black/[0.05]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#FFE4E6] text-[#E11D48] flex items-center justify-center shrink-0 border border-black/[0.06]">
+                  <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-[#111111] truncate">
+                    Thirumana Maalai &mdash; Matrimonial Platform
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#666666] line-clamp-2 mt-0.5">
+                    Custom React frontend with WordPress REST API backend, profile matching, Razorpay subscriptions, and SMS/email verification.
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-project-id="thirumana-maalai" aria-label="View Thirumana Maalai details" class="w-11 h-11 rounded-full bg-[#F5F5F7] hover:bg-[#1E2BFF] text-[#111111] hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <a href="https://thirumanamaalai.com" target="_blank" rel="noopener noreferrer" class="mt-5 group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+            <span>Visit Thirumana Maalai</span>
+            <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </article>
+
+        <!-- 5. Stay Booking Portal -->
+        <article class="reveal flex flex-col items-center">
+          <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#064E3B] via-[#0F766E] to-[#38BDF8] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
+            <div class="project-shot-wrap shadow-2xl">
+              <img src="./assets/proj-staybooking.jpg" alt="Stay Booking Portal" class="project-shot-img w-full h-auto block object-cover" />
+            </div>
+
+            <div class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 bg-white/95 backdrop-blur-md rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg border border-black/[0.05]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0 border border-black/[0.06]">
+                  <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-[#111111] truncate">
+                    Stay Booking Portal
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#666666] line-clamp-2 mt-0.5">
+                    Full-stack Next.js &amp; Supabase booking portal with public &amp; staff workflows, role-based access, and spam protection.
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-project-id="stay-booking" aria-label="View Stay Booking Portal details" class="w-11 h-11 rounded-full bg-[#F5F5F7] hover:bg-[#1E2BFF] text-[#111111] hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <a href="https://stay-booking-portal.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-5 group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+            <span>Visit Stay Booking Portal</span>
+            <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. CORE SKILLS ACCORDION
+         ========================================================= -->
+    <section id="skills" class="reveal mb-20 sm:mb-24 max-w-[760px] mx-auto">
+      <div class="text-center mb-10 sm:mb-12">
+        <h2 class="font-display text-4xl sm:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.1] text-[#111111]">
+          Core Skills
+        </h2>
+        <p class="text-base sm:text-lg text-[#666666] mt-3">
+          Here's how I help businesses build and grow online
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-4" id="skillsAccordion">
+        <div class="accordion-item bg-[#F5F5F7] rounded-[24px] p-2 border border-black/[0.04]" data-open="true">
+          <button type="button" class="accordion-trigger w-full bg-white rounded-[18px] px-5 sm:px-7 py-5 sm:py-6 flex items-center justify-between gap-4 text-left min-h-[68px] transition-colors hover:bg-[#FAFAFC]" aria-expanded="true">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] border border-black/[0.05] flex items-center justify-center shrink-0">
+                <svg viewBox="-11.5 -10.23174 23 20.46348" class="w-7 h-7" aria-hidden="true">
+                  <circle cx="0" cy="0" r="2.05" fill="#61DAFB"/>
+                  <g stroke="#61DAFB" stroke-width="1" fill="none">
+                    <ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="font-display font-bold text-lg sm:text-xl text-[#111111]">
+                Web App &amp; Full-Stack Development
+              </span>
+            </div>
+            <span class="accordion-icon w-10 h-10 rounded-full bg-[#F5F5F7] text-[#111111] flex items-center justify-center shrink-0 font-bold text-xl leading-none">&minus;</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-7 py-5 text-base text-[#666666] leading-relaxed">
+                React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, Node.js, REST APIs, PostgreSQL, MySQL, Supabase, Vercel &amp; Apache Deployments.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item bg-[#F5F5F7] rounded-[24px] p-2 border border-black/[0.04]" data-open="false">
+          <button type="button" class="accordion-trigger w-full bg-white rounded-[18px] px-5 sm:px-7 py-5 sm:py-6 flex items-center justify-between gap-4 text-left min-h-[68px] transition-colors hover:bg-[#FAFAFC]" aria-expanded="false">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] border border-black/[0.05] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                  <path fill="#3DDC84" d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+                </svg>
+              </span>
+              <span class="font-display font-bold text-lg sm:text-xl text-[#111111]">
+                Native Android Apps &amp; Google Play Publishing
+              </span>
+            </div>
+            <span class="accordion-icon w-10 h-10 rounded-full bg-[#F5F5F7] text-[#111111] flex items-center justify-center shrink-0 font-bold text-xl leading-none">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-7 py-5 text-base text-[#666666] leading-relaxed">
+                Kotlin, Java, Android SDK, MVVM, Coroutines, WorkManager, FFmpegKit, Media3, Firebase (Analytics, Crashlytics, FCM), AdMob Monetization, and Google Play Console Release Management.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item bg-[#F5F5F7] rounded-[24px] p-2 border border-black/[0.04]" data-open="false">
+          <button type="button" class="accordion-trigger w-full bg-white rounded-[18px] px-5 sm:px-7 py-5 sm:py-6 flex items-center justify-between gap-4 text-left min-h-[68px] transition-colors hover:bg-[#FAFAFC]" aria-expanded="false">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] border border-black/[0.05] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                  <path fill="#21759B" d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zM3.443 12c0-1.26.277-2.455.769-3.532l4.234 11.601C5.533 18.655 3.443 15.568 3.443 12zM12 20.557c-.841 0-1.651-.124-2.419-.349l2.571-7.468 2.633 7.213c.017.042.039.078.062.113-.905.317-1.874.491-2.847.491zm1.178-12.561c.516-.027.981-.082.981-.082.462-.055.408-.734-.055-.707 0 0-1.388.109-2.285.109-.842 0-2.257-.109-2.257-.109-.462-.027-.517.679-.054.707 0 0 .438.055.899.082l1.336 3.662-1.877 5.627-3.124-9.289c.517-.027.981-.082.981-.082.462-.055.407-.734-.055-.707 0 0-1.388.109-2.285.109-.161 0-.35-.005-.552-.012C6.342 5.017 8.99 3.443 12 3.443c2.226 0 4.253.851 5.776 2.244-.037-.002-.072-.007-.111-.007-.842 0-1.439.734-1.439 1.522 0 .707.408 1.305.842 2.012.326.571.707 1.305.707 2.365 0 .734-.282 1.585-.653 2.773l-.856 2.86-3.088-9.216zm4.035 10.677l2.604-7.528c.486-1.216.649-2.189.649-3.058 0-.314-.021-.605-.058-.877.673 1.227 1.057 2.634 1.057 4.132 0 3.128-1.678 5.864-4.252 7.331z"/>
+                </svg>
+              </span>
+              <span class="font-display font-bold text-lg sm:text-xl text-[#111111]">
+                WordPress &amp; Headless CMS Solutions
+              </span>
+            </div>
+            <span class="accordion-icon w-10 h-10 rounded-full bg-[#F5F5F7] text-[#111111] flex items-center justify-center shrink-0 font-bold text-xl leading-none">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-7 py-5 text-base text-[#666666] leading-relaxed">
+                Custom WordPress Platforms, PHP, Decoupled React + WordPress REST APIs, Strapi 5 Headless CMS, Razorpay Payments, SMS &amp; Email Verification Workflows.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item bg-[#F5F5F7] rounded-[24px] p-2 border border-black/[0.04]" data-open="false">
+          <button type="button" class="accordion-trigger w-full bg-white rounded-[18px] px-5 sm:px-7 py-5 sm:py-6 flex items-center justify-between gap-4 text-left min-h-[68px] transition-colors hover:bg-[#FAFAFC]" aria-expanded="false">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] border border-black/[0.05] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                  <path fill="#F9AB00" d="M22.84 20.13V3.87c0-1.57-1.15-2.72-2.72-2.72-1.57 0-2.72 1.15-2.72 2.72v16.26c0 1.57 1.15 2.72 2.72 2.72 1.57 0 2.72-1.15 2.72-2.72z"/>
+                  <path fill="#E37400" d="M14.72 20.13v-8.13c0-1.57-1.15-2.72-2.72-2.72-1.57 0-2.72 1.15-2.72 2.72v8.13c0 1.57 1.15 2.72 2.72 2.72 1.57 0 2.72-1.15 2.72-2.72zM3.88 17.41c-1.5 0-2.72 1.22-2.72 2.72s1.22 2.72 2.72 2.72 2.72-1.22 2.72-2.72-1.22-2.72-2.72-2.72z"/>
+                </svg>
+              </span>
+              <span class="font-display font-bold text-lg sm:text-xl text-[#111111]">
+                SEO, Analytics &amp; AI Automation
+              </span>
+            </div>
+            <span class="accordion-icon w-10 h-10 rounded-full bg-[#F5F5F7] text-[#111111] flex items-center justify-center shrink-0 font-bold text-xl leading-none">+</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner">
+              <div class="px-7 py-5 text-base text-[#666666] leading-relaxed">
+                Page Speed Optimization, Google Analytics, Meta Pixel, UTM Lead Tracking, n8n &amp; WhatsApp Lead Automation, and AI-Assisted Development Workflows.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. OUTCOMES I DRIVE
+         ========================================================= -->
+    <section id="outcomes" class="reveal mb-20 sm:mb-24 max-w-[760px] mx-auto">
+      <div class="bg-[#F5F5F7] rounded-[36px] p-3.5 sm:p-4 border border-black/[0.04]">
+        <div class="bg-[#1E2BFF] text-white rounded-[26px] p-8 sm:p-12 relative overflow-hidden">
+          <div class="relative z-10 max-w-lg">
+            <div class="font-display text-6xl sm:text-7xl font-extrabold leading-none tracking-tight mb-3">
+              4
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Outcomes I Drive
+            </h2>
+            <p class="text-base sm:text-lg text-white/85 mt-3 leading-relaxed">
+              Measurable results across responsive web applications, WordPress platforms, and Google Play releases.
+            </p>
+          </div>
+          <svg viewBox="0 0 180 140" class="hidden sm:block absolute right-6 bottom-3 w-48 h-40 opacity-35 pointer-events-none" aria-hidden="true">
+            <g fill="#FFFFFF">
+              <circle cx="20" cy="120" r="3.5" /><circle cx="38" cy="120" r="3.5" /><circle cx="56" cy="120" r="3.5" />
+              <circle cx="56" cy="98" r="3.5" /><circle cx="74" cy="98" r="3.5" /><circle cx="92" cy="98" r="3.5" />
+              <circle cx="92" cy="76" r="3.5" /><circle cx="110" cy="76" r="3.5" /><circle cx="128" cy="76" r="3.5" />
+              <circle cx="128" cy="54" r="3.5" /><circle cx="146" cy="54" r="3.5" /><circle cx="164" cy="54" r="3.5" />
+              <circle cx="164" cy="32" r="4.5" />
+            </g>
+            <path d="M20 120 H56 V98 H92 V76 H128 V54 H164 V32" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 4" />
+          </svg>
+        </div>
+
+        <div class="relative mt-5 px-1 sm:px-4 py-3 flex flex-col gap-4">
+          <div class="hidden sm:block absolute left-[35px] top-10 bottom-10 w-[2px] bg-[#1E2BFF]/20"></div>
+
+          <div class="relative flex items-center gap-4">
+            <span class="hidden sm:flex w-5 h-5 rounded-full bg-[#1E2BFF] ring-4 ring-white shrink-0 z-10"></span>
+            <div class="w-full bg-white rounded-[22px] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 framer-card-shadow">
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-extrabold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1.5 rounded-full">01</span>
+                <div>
+                  <div class="font-display font-bold text-lg sm:text-xl text-[#111111]">100% Cross-Browser Compatibility</div>
+                  <div class="text-sm text-[#666666] mt-0.5">Responsive UI across mobile, tablet, and desktop</div>
+                </div>
+              </div>
+              <span class="text-sm font-semibold text-[#1E2BFF] sm:text-right">Web Craft</span>
+            </div>
+          </div>
+
+          <div class="relative flex items-center gap-4">
+            <span class="hidden sm:flex w-5 h-5 rounded-full bg-[#1E2BFF] ring-4 ring-white shrink-0 z-10"></span>
+            <div class="w-full bg-white rounded-[22px] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 framer-card-shadow">
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-extrabold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1.5 rounded-full">02</span>
+                <div>
+                  <div class="font-display font-bold text-lg sm:text-xl text-[#111111]">99.9% Platform Uptime</div>
+                  <div class="text-sm text-[#666666] mt-0.5">Reliable WordPress, Strapi CMS &amp; MySQL backends</div>
+                </div>
+              </div>
+              <span class="text-sm font-semibold text-[#16A34A] sm:text-right">Reliability</span>
+            </div>
+          </div>
+
+          <div class="relative flex items-center gap-4">
+            <span class="hidden sm:flex w-5 h-5 rounded-full bg-[#1E2BFF] ring-4 ring-white shrink-0 z-10"></span>
+            <div class="w-full bg-white rounded-[22px] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 framer-card-shadow">
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-extrabold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1.5 rounded-full">03</span>
+                <div>
+                  <div class="font-display font-bold text-lg sm:text-xl text-[#111111]">25&ndash;35% Faster Load &amp; API Speed</div>
+                  <div class="text-sm text-[#666666] mt-0.5">Asset compression, caching &amp; clean API architecture</div>
+                </div>
+              </div>
+              <span class="text-sm font-semibold text-[#7C3AED] sm:text-right">Performance</span>
+            </div>
+          </div>
+
+          <div class="relative flex items-center gap-4">
+            <span class="hidden sm:flex w-5 h-5 rounded-full bg-[#1E2BFF] ring-4 ring-white shrink-0 z-10"></span>
+            <div class="w-full bg-white rounded-[22px] p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 framer-card-shadow">
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-extrabold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1.5 rounded-full">04</span>
+                <div>
+                  <div class="font-display font-bold text-lg sm:text-xl text-[#111111]">4+ Published Google Play Apps</div>
+                  <div class="text-sm text-[#666666] mt-0.5">Production Android utilities &amp; games under Jara Apps M-NAGA</div>
+                </div>
+              </div>
+              <span class="text-sm font-semibold text-[#D97706] sm:text-right">Mobile Shipping</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center pt-5 pb-3">
+          <button type="button" data-open-contact="general" class="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#111111] hover:text-[#1E2BFF] transition-colors min-h-[44px] px-4">
+            <span>From Concept to Production Launch.</span>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-[#1E2BFF]"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. MY TOOLKIT, YOUR ADVANTAGE (WITH REAL BRAND LOGOS)
+         ========================================================= -->
+    <section id="toolkit" class="reveal mb-20 sm:mb-24 max-w-[760px] mx-auto">
+      <div class="text-center mb-10 sm:mb-12">
+        <h2 class="font-display text-4xl sm:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.1] text-[#111111]">
+          My toolkit, your advantage
+        </h2>
+        <p class="text-base sm:text-lg text-[#666666] mt-3">
+          Technologies I use daily to ship fast, reliable products.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-4" id="toolkitList">
+        <!-- React & Next.js -->
+        <div class="bg-[#F5F5F7] rounded-[22px] p-2 border border-black/[0.04]">
+          <div class="bg-white rounded-[16px] px-5 sm:px-6 py-4 sm:py-5 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] flex items-center justify-center shrink-0">
+              <svg viewBox="-11.5 -10.23174 23 20.46348" class="w-8 h-8" aria-hidden="true">
+                <circle cx="0" cy="0" r="2.05" fill="#61DAFB"/>
+                <g stroke="#61DAFB" stroke-width="1" fill="none">
+                  <ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+                </g>
+              </svg>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-base sm:text-lg text-[#111111] truncate">React, Next.js &amp; TypeScript</span>
+                <span class="text-sm font-bold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1 rounded-full shrink-0">95%</span>
+              </div>
+              <div class="w-full h-3 bg-[#F1F1F4] rounded-full overflow-hidden">
+                <div class="toolkit-fill h-full bg-[#1E2BFF] rounded-full" data-width="95%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kotlin / Android -->
+        <div class="bg-[#F5F5F7] rounded-[22px] p-2 border border-black/[0.04]">
+          <div class="bg-white rounded-[16px] px-5 sm:px-6 py-4 sm:py-5 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                <path fill="#3DDC84" d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+              </svg>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-base sm:text-lg text-[#111111] truncate">Kotlin, Java &amp; Native Android SDK</span>
+                <span class="text-sm font-bold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1 rounded-full shrink-0">90%</span>
+              </div>
+              <div class="w-full h-3 bg-[#F1F1F4] rounded-full overflow-hidden">
+                <div class="toolkit-fill h-full bg-[#1E2BFF] rounded-full" data-width="90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tailwind CSS -->
+        <div class="bg-[#F5F5F7] rounded-[22px] p-2 border border-black/[0.04]">
+          <div class="bg-white rounded-[16px] px-5 sm:px-6 py-4 sm:py-5 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                <path fill="#06B6D4" d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/>
+              </svg>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-base sm:text-lg text-[#111111] truncate">Tailwind CSS, Vite &amp; Responsive UI</span>
+                <span class="text-sm font-bold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1 rounded-full shrink-0">95%</span>
+              </div>
+              <div class="w-full h-3 bg-[#F1F1F4] rounded-full overflow-hidden">
+                <div class="toolkit-fill h-full bg-[#1E2BFF] rounded-full" data-width="95%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WordPress & Strapi -->
+        <div class="bg-[#F5F5F7] rounded-[22px] p-2 border border-black/[0.04]">
+          <div class="bg-white rounded-[16px] px-5 sm:px-6 py-4 sm:py-5 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                <path fill="#21759B" d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zM3.443 12c0-1.26.277-2.455.769-3.532l4.234 11.601C5.533 18.655 3.443 15.568 3.443 12zM12 20.557c-.841 0-1.651-.124-2.419-.349l2.571-7.468 2.633 7.213c.017.042.039.078.062.113-.905.317-1.874.491-2.847.491zm1.178-12.561c.516-.027.981-.082.981-.082.462-.055.408-.734-.055-.707 0 0-1.388.109-2.285.109-.842 0-2.257-.109-2.257-.109-.462-.027-.517.679-.054.707 0 0 .438.055.899.082l1.336 3.662-1.877 5.627-3.124-9.289c.517-.027.981-.082.981-.082.462-.055.407-.734-.055-.707 0 0-1.388.109-2.285.109-.161 0-.35-.005-.552-.012C6.342 5.017 8.99 3.443 12 3.443c2.226 0 4.253.851 5.776 2.244-.037-.002-.072-.007-.111-.007-.842 0-1.439.734-1.439 1.522 0 .707.408 1.305.842 2.012.326.571.707 1.305.707 2.365 0 .734-.282 1.585-.653 2.773l-.856 2.86-3.088-9.216zm4.035 10.677l2.604-7.528c.486-1.216.649-2.189.649-3.058 0-.314-.021-.605-.058-.877.673 1.227 1.057 2.634 1.057 4.132 0 3.128-1.678 5.864-4.252 7.331z"/>
+              </svg>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-base sm:text-lg text-[#111111] truncate">WordPress, PHP &amp; Strapi 5 Headless CMS</span>
+                <span class="text-sm font-bold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1 rounded-full shrink-0">90%</span>
+              </div>
+              <div class="w-full h-3 bg-[#F1F1F4] rounded-full overflow-hidden">
+                <div class="toolkit-fill h-full bg-[#1E2BFF] rounded-full" data-width="90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Node.js & Databases -->
+        <div class="bg-[#F5F5F7] rounded-[22px] p-2 border border-black/[0.04]">
+          <div class="bg-white rounded-[16px] px-5 sm:px-6 py-4 sm:py-5 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                <path fill="#339933" d="M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.604.065-.037.151-.023.218.017l2.256 1.339c.082.045.197.045.272 0l8.795-5.076c.082-.047.134-.141.134-.238V6.921c0-.099-.053-.192-.137-.242l-8.791-5.072c-.081-.047-.189-.047-.271 0L3.075 6.68C2.99 6.729 2.936 6.825 2.936 6.921v10.15c0 .097.054.189.139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675c-.57-.329-.922-.945-.922-1.604V6.921c0-.659.353-1.275.922-1.603l8.795-5.082c.557-.315 1.296-.315 1.848 0l8.794 5.082c.57.329.924.944.924 1.603v10.15c0 .659-.354 1.273-.924 1.604l-8.794 5.078c-.28.163-.6.247-.925.247z"/>
+              </svg>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-base sm:text-lg text-[#111111] truncate">Node.js, PostgreSQL, MySQL &amp; Supabase</span>
+                <span class="text-sm font-bold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1 rounded-full shrink-0">85%</span>
+              </div>
+              <div class="w-full h-3 bg-[#F1F1F4] rounded-full overflow-hidden">
+                <div class="toolkit-fill h-full bg-[#1E2BFF] rounded-full" data-width="85%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Analytics & SEO -->
+        <div class="bg-[#F5F5F7] rounded-[22px] p-2 border border-black/[0.04]">
+          <div class="bg-white rounded-[16px] px-5 sm:px-6 py-4 sm:py-5 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                <path fill="#F9AB00" d="M22.84 20.13V3.87c0-1.57-1.15-2.72-2.72-2.72-1.57 0-2.72 1.15-2.72 2.72v16.26c0 1.57 1.15 2.72 2.72 2.72 1.57 0 2.72-1.15 2.72-2.72z"/>
+                <path fill="#E37400" d="M14.72 20.13v-8.13c0-1.57-1.15-2.72-2.72-2.72-1.57 0-2.72 1.15-2.72 2.72v8.13c0 1.57 1.15 2.72 2.72 2.72 1.57 0 2.72-1.15 2.72-2.72zM3.88 17.41c-1.5 0-2.72 1.22-2.72 2.72s1.22 2.72 2.72 2.72 2.72-1.22 2.72-2.72-1.22-2.72-2.72-2.72z"/>
+              </svg>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-base sm:text-lg text-[#111111] truncate">SEO, Google Analytics &amp; Meta Pixel</span>
+                <span class="text-sm font-bold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1 rounded-full shrink-0">90%</span>
+              </div>
+              <div class="w-full h-3 bg-[#F1F1F4] rounded-full overflow-hidden">
+                <div class="toolkit-fill h-full bg-[#1E2BFF] rounded-full" data-width="90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Firebase & AI Workflows -->
+        <div class="bg-[#F5F5F7] rounded-[22px] p-2 border border-black/[0.04]">
+          <div class="bg-white rounded-[16px] px-5 sm:px-6 py-4 sm:py-5 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl bg-[#F8FAFC] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-7 h-7" aria-hidden="true">
+                <path fill="#FFA000" d="M3.89 15.672L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0z"/>
+                <path fill="#F57C00" d="M14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z"/>
+              </svg>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-base sm:text-lg text-[#111111] truncate">Firebase, Cursor, Claude Code &amp; n8n Automation</span>
+                <span class="text-sm font-bold text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1 rounded-full shrink-0">90%</span>
+              </div>
+              <div class="w-full h-3 bg-[#F1F1F4] rounded-full overflow-hidden">
+                <div class="toolkit-fill h-full bg-[#1E2BFF] rounded-full" data-width="90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. EXPERIENCE & EDUCATION TIMELINE
+         ========================================================= -->
+    <section id="journey" class="reveal mb-20 sm:mb-24 max-w-[760px] mx-auto">
+      <div class="flex items-center justify-center gap-8 sm:gap-14 mb-8 select-none">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-[#1E2BFF]"></span>
+          <span class="font-display text-3xl sm:text-5xl font-extrabold text-[#111111]">2026</span>
+        </div>
+        <span class="font-display text-2xl sm:text-4xl font-bold text-[#D1D5DB]">2024</span>
+        <span class="font-display text-2xl sm:text-4xl font-bold text-[#E5E7EB]">2022</span>
+        <span class="font-display text-2xl sm:text-4xl font-bold text-[#F3F4F6]">2019</span>
+      </div>
+
+      <div class="text-center mb-10">
+        <h2 class="font-display text-4xl sm:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.1] text-[#111111]">
+          Experience &amp; Education
+        </h2>
+        <p class="text-base sm:text-lg text-[#666666] mt-3 max-w-xl mx-auto">
+          From building native Android apps since 2019 to shipping full-stack React, Next.js, and WordPress platforms.
+        </p>
+      </div>
+
+      <div class="border-t border-black/[0.08] divide-y divide-black/[0.08]">
+        <div class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-center">
+          <div class="sm:col-span-5 font-bold text-base sm:text-lg text-[#111111]">Independent Web &amp; Android Developer</div>
+          <div class="sm:col-span-4 text-sm sm:text-base text-[#666666]">Jara Apps M-NAGA, Salem</div>
+          <div class="sm:col-span-3 text-sm sm:text-base font-medium text-[#666666] sm:text-right">01/2019 &ndash; Present</div>
+        </div>
+
+        <div class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-center">
+          <div class="sm:col-span-5 font-bold text-base sm:text-lg text-[#111111]">B.Tech Information Technology</div>
+          <div class="sm:col-span-4 text-sm sm:text-base text-[#666666]">The Kavery Engineering College, Salem</div>
+          <div class="sm:col-span-3 text-sm sm:text-base font-medium text-[#666666] sm:text-right">01/2024</div>
+        </div>
+
+        <div class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-center">
+          <div class="sm:col-span-5 font-bold text-base sm:text-lg text-[#111111]">Diploma in ECE</div>
+          <div class="sm:col-span-4 text-sm sm:text-base text-[#666666]">Excel Polytechnic College, Namakkal</div>
+          <div class="sm:col-span-3 text-sm sm:text-base font-medium text-[#666666] sm:text-right">01/2019</div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <button type="button" data-open-contact="general" class="group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-base font-semibold pl-8 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.26)] transition-all hover:-translate-y-0.5 min-h-[54px]">
+          <span>Know more!</span>
+          <span class="w-10 h-10 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. MID-FOOTER TALL PORTRAIT STATEMENT CARD (MATCHES SCREENSHOT)
+         ========================================================= -->
+    <section class="reveal mb-20 sm:mb-28 flex justify-center">
+      <div class="relative w-full max-w-[600px] rounded-[36px] bg-[#262930] text-white overflow-hidden shadow-[0_24px_60px_rgba(15,17,23,0.16)] flex flex-col justify-end text-center px-6 sm:px-12 pb-10 sm:pb-14 pt-64 sm:pt-80 min-h-[540px] sm:min-h-[640px]">
+        <img src="./assets/nagaraj-portrait.jpg" alt="Nagaraj M" class="absolute inset-0 w-full h-full object-cover object-top" />
+        <!-- Clean Neutral Dim Overlay Matching Reference -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-black/40 to-black/65"></div>
+
+        <div class="relative z-10 max-w-xl mx-auto">
+          <h2 class="font-display text-3xl sm:text-[31px] font-bold tracking-[-0.03em] leading-[1.12] drop-shadow-sm">
+            Clean Code. Fast Apps.<br />Measurable Growth.
+          </h2>
+          <p class="text-base sm:text-lg text-white/90 mt-4 mb-8">
+            That's how I build responsive websites, WordPress platforms, and Android apps.
+          </p>
+          <div class="flex justify-center">
+            <a href="https://wa.me/917373107018" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-5 bg-[#1E2BFF] hover:bg-[#1420D6] text-white font-semibold text-base sm:text-lg pl-8 pr-2 py-2 rounded-full shadow-xl transition-all hover:-translate-y-0.5 min-h-[52px]">
+              <span>Let's Work Together</span>
+              <span class="w-11 h-11 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. CONTACT / FOOTER CARD (EXACT REFERENCE MATCH + BOTTOM TRAY)
+         ========================================================= -->
+    <footer id="contact" class="reveal flex flex-col items-center">
+      <div class="w-full max-w-[600px] bg-[#F5F5F7] rounded-[40px] p-3.5 sm:p-4 border border-black/[0.04]">
+        <div class="bg-white rounded-[30px] px-6 py-8 sm:px-11 sm:py-11 text-center relative overflow-hidden framer-card-shadow">
+
+          <!-- Playful Line-Art Character Doodle (Bottom Left) -->
+          <svg viewBox="0 0 80 90" class="hidden sm:block absolute left-4 bottom-2 w-20 h-24 text-[#111111]/70 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="34" cy="46" r="18" />
+            <circle cx="29" cy="43" r="1.5" fill="currentColor" />
+            <circle cx="40" cy="43" r="1.5" fill="currentColor" />
+            <circle cx="35" cy="51" r="2.2" />
+            <path d="M24 64c3 8 17 8 20 0M22 72h24" />
+            <path d="M52 24a6 6 0 1 0-7 5.9V33h5v-3.1A6 6 0 0 0 52 24z" />
+            <path d="M47 13v2M56 17l-1.5 1.5M58 24h-2" />
+          </svg>
+
+          <!-- Playful Line-Art Lightbulb Doodle (Bottom Right) -->
+          <svg viewBox="0 0 80 90" class="hidden sm:block absolute right-4 bottom-2 w-20 h-24 text-[#111111]/70 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M44 16a18 18 0 0 0-11 32.3V56h22v-7.7A18 18 0 0 0 44 16z" />
+            <path d="M36 62h16M38 68h12M40 56V38l4 4 4-4v18" />
+            <circle cx="22" cy="46" r="7" />
+            <path d="M16 54c-3 5-2 15 4 18h6c5-3 6-13 2-18" />
+          </svg>
+
+          <h2 class="font-display text-4xl sm:text-[31px] font-semibold tracking-[-0.03em] text-[#111111]">
+            Let's work together
+          </h2>
+          <p class="text-base sm:text-lg text-[#666666] mt-3 mb-8 max-w-md mx-auto leading-relaxed">
+            Open to full-time and freelance opportunities.<br />Let's connect!
+          </p>
+
+          <!-- Clean Circular Avatar (NO Blue Ring) -->
+          <div class="flex justify-center mb-5">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-[#F5F5F7] shadow-sm">
+              <img src="./assets/nagaraj-avatar.jpg" alt="Nagaraj M" class="w-full h-full object-cover object-center" />
+            </div>
+          </div>
+
+          <div class="font-display font-semibold text-2xl sm:text-[24px] text-[#111111]">Nagaraj M</div>
+          <div class="text-base sm:text-lg font-medium text-[#666666] mt-1 mb-5">Web &amp; Android App Developer</div>
+
+          <!-- 4 REAL Official Multi-Color Brand Logos (No Boxes) -->
+          <div class="flex items-center justify-center gap-5 mb-8">
+            <svg viewBox="-11.5 -10.23174 23 20.46348" class="w-7 h-7 sm:w-8 sm:h-8" aria-label="React">
+              <circle cx="0" cy="0" r="2.05" fill="#61DAFB"/>
+              <g stroke="#61DAFB" stroke-width="1" fill="none">
+                <ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+              </g>
+            </svg>
+            <svg viewBox="0 0 180 180" class="w-7 h-7 sm:w-8 sm:h-8" aria-label="Next.js">
+              <circle cx="90" cy="90" r="90" fill="#000"/>
+              <path d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="#FFF"/>
+              <rect x="115" y="54" width="12" height="72" fill="#FFF"/>
+            </svg>
+            <svg viewBox="0 0 24 24" class="w-7 h-7 sm:w-8 sm:h-8" aria-label="Android">
+              <path fill="#3DDC84" d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+            </svg>
+            <svg viewBox="0 0 24 24" class="w-7 h-7 sm:w-8 sm:h-8" aria-label="WordPress">
+              <path fill="#21759B" d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zM3.443 12c0-1.26.277-2.455.769-3.532l4.234 11.601C5.533 18.655 3.443 15.568 3.443 12zM12 20.557c-.841 0-1.651-.124-2.419-.349l2.571-7.468 2.633 7.213c.017.042.039.078.062.113-.905.317-1.874.491-2.847.491zm1.178-12.561c.516-.027.981-.082.981-.082.462-.055.408-.734-.055-.707 0 0-1.388.109-2.285.109-.842 0-2.257-.109-2.257-.109-.462-.027-.517.679-.054.707 0 0 .438.055.899.082l1.336 3.662-1.877 5.627-3.124-9.289c.517-.027.981-.082.981-.082.462-.055.407-.734-.055-.707 0 0-1.388.109-2.285.109-.161 0-.35-.005-.552-.012C6.342 5.017 8.99 3.443 12 3.443c2.226 0 4.253.851 5.776 2.244-.037-.002-.072-.007-.111-.007-.842 0-1.439.734-1.439 1.522 0 .707.408 1.305.842 2.012.326.571.707 1.305.707 2.365 0 .734-.282 1.585-.653 2.773l-.856 2.86-3.088-9.216zm4.035 10.677l2.604-7.528c.486-1.216.649-2.189.649-3.058 0-.314-.021-.605-.058-.877.673 1.227 1.057 2.634 1.057 4.132 0 3.128-1.678 5.864-4.252 7.331z"/>
+            </svg>
+          </div>
+
+          <!-- Signature Solid Black Pill CTA with White Circular Arrow (Matches Reference) -->
+          <div class="flex justify-center">
+            <a href="mailto:nagu2504@gmail.com" class="group inline-flex items-center justify-between gap-5 bg-[#111111] hover:bg-[#242428] text-white font-semibold text-sm sm:text-base pl-8 pr-2 py-2 rounded-full shadow-lg transition-all hover:-translate-y-0.5 min-h-[54px] max-w-full">
+              <span class="truncate">nagu2504@gmail.com</span>
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#111111] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </span>
+            </a>
+          </div>
+
+          <p class="text-sm text-[#666666] mt-7">
+            &copy; Copyright 2026. All rights Reserved.
+          </p>
+        </div>
+
+        <!-- Bottom Gray Tray: "Created by [photo] Nagaraj M" (Exact Reference Match) -->
+        <div class="py-4 flex items-center justify-center gap-2.5 text-sm text-[#666666]">
+          <span>Created by</span>
+          <img src="./assets/nagaraj-avatar.jpg" alt="Nagaraj M" class="w-7 h-7 rounded-full object-cover object-center" />
+          <span class="font-semibold text-[#111111]">Nagaraj M</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       PROJECT DETAIL MODAL
+       ========================================================= -->
+  <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-panel bg-white rounded-[28px] max-w-xl w-full p-7 sm:p-8 shadow-2xl border border-black/[0.06] max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="projectModalBadge" class="inline-block text-xs font-bold uppercase tracking-wider text-[#1E2BFF] bg-[#EEF0FF] px-3 py-1 rounded-full mb-2"></span>
+          <h3 id="projectModalTitle" class="font-display text-2xl font-extrabold text-[#111111]"></h3>
+        </div>
+        <button type="button" id="closeProjectModal" aria-label="Close project details" class="w-10 h-10 rounded-full bg-[#F5F5F7] hover:bg-[#E5E7EB] text-[#111111] flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p id="projectModalSummary" class="text-base text-[#666666] leading-relaxed mb-5"></p>
+
+      <div class="bg-[#F5F5F7] rounded-2xl p-5 mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#111111] mb-3">Key Highlights</div>
+        <ul id="projectModalHighlights" class="space-y-2.5 text-sm sm:text-base text-[#333333]"></ul>
+      </div>
+
+      <div class="mb-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#666666] mb-2.5">Tech Stack</div>
+        <div id="projectModalTags" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06]">
+        <a id="projectModalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E2BFF] hover:underline">
+          <span>Open Live Link</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <button type="button" id="projectModalInquireBtn" class="inline-flex items-center gap-2 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm font-semibold px-6 py-3.5 rounded-full min-h-[46px] ml-auto">
+          <span>Ask About Similar Work</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONTACT MODAL
+       ========================================================= -->
+  <div id="contactModal" class="modal-backdrop fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-panel bg-white rounded-[28px] max-w-md w-full p-7 shadow-2xl border border-black/[0.06] max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <div>
+          <h3 id="contactModalTitle" class="font-display text-2xl font-extrabold text-[#111111]">
+            Let's Connect
+          </h3>
+          <p id="contactModalSubtitle" class="text-sm text-[#666666] mt-1">
+            Reach out directly via WhatsApp, email, or the quick form below.
+          </p>
+        </div>
+        <button type="button" id="closeContactModal" aria-label="Close contact dialog" class="w-10 h-10 rounded-full bg-[#F5F5F7] hover:bg-[#E5E7EB] text-[#111111] flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <a href="https://wa.me/917373107018" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm py-3 px-3 rounded-xl">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+        </a>
+        <a href="mailto:nagu2504@gmail.com" class="inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-[#27272A] text-white font-semibold text-sm py-3 px-3 rounded-xl">
+          <i data-lucide="mail" class="w-4 h-4"></i> Email Me
+        </a>
+      </div>
+
+      <form id="contactForm" class="space-y-3.5">
+        <div>
+          <label for="senderName" class="block text-xs font-semibold text-[#111111] mb-1">Your Name</label>
+          <input id="senderName" type="text" required placeholder="Your name" class="w-full rounded-xl border border-black/10 bg-[#FAFAFC] px-3.5 py-3 text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#1E2BFF]" />
+        </div>
+        <div>
+          <label for="senderContact" class="block text-xs font-semibold text-[#111111] mb-1">Email or WhatsApp</label>
+          <input id="senderContact" type="text" required placeholder="name@company.com or phone number" class="w-full rounded-xl border border-black/10 bg-[#FAFAFC] px-3.5 py-3 text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#1E2BFF]" />
+        </div>
+        <div>
+          <label for="senderMessage" class="block text-xs font-semibold text-[#111111] mb-1">Project or Role Details</label>
+          <textarea id="senderMessage" rows="3" required placeholder="Tell me about your website, Android app, or role..." class="w-full rounded-xl border border-black/10 bg-[#FAFAFC] px-3.5 py-3 text-sm text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#1E2BFF]"></textarea>
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-[#1E2BFF] hover:bg-[#1420D6] text-white font-semibold text-sm px-6 py-3.5 rounded-full shadow-md transition-colors min-h-[46px]">
+          <span>Send Message</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#111111] text-white text-sm font-medium px-6 py-3.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      const PROJECTS = {
+        'stay-booking': {
+          badge: 'Full-Stack Web App',
+          title: 'Stay Booking Portal',
+          summary: 'Built and deployed a full-stack booking platform using Next.js App Router and API route handlers with separate public and staff workflows.',
+          highlights: [
+            'Implemented Supabase authentication, role-based access control, and PostgreSQL schema migrations',
+            'Integrated Zod validation, rate limiting, and CAPTCHA/honeypot protection, cutting invalid submissions by 35%'
+          ],
+          tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
+          url: 'https://stay-booking-portal.vercel.app/'
+        },
+        'rbh-cms': {
+          badge: 'Corporate Website + CMS',
+          title: 'RBH Technology Website & CMS Platform',
+          summary: 'Developed a responsive corporate website paired with a Strapi 5 headless CMS featuring structured content collections and centralized media management.',
+          highlights: [
+            'Integrated REST APIs with JWT authentication across MySQL production and SQLite local environments, reducing API latency by 25%',
+            'Configured deployment pipelines, asset compression, caching, SPA rewrites, and dynamic sitemaps for higher Lighthouse scores'
+          ],
+          tags: ['React 18', 'Vite 6', 'Tailwind CSS 3.4', 'Strapi 5', 'Node.js', 'MySQL'],
+          url: 'https://rbhtechnology.com'
+        },
+        'thirumana-maalai': {
+          badge: 'Decoupled Web Platform',
+          title: 'Thirumana Maalai — Matrimonial Website',
+          summary: 'Architected a decoupled matrimonial platform pairing a custom React/TypeScript frontend with a secure WordPress REST API backend.',
+          highlights: [
+            'Engineered profile matching, interest tracking, subscriptions, and verification workflows with MySQL tables maintaining 99.9% uptime',
+            'Integrated Razorpay payment gateway, Firebase, Google Gemini API, MSG91 SMS, and Brevo SMTP for automated notifications'
+          ],
+          tags: ['React 19', 'TypeScript', 'Vite 6', 'WordPress', 'PHP 8.3', 'MySQL', 'Razorpay'],
+          url: 'https://thirumanamaalai.com'
+        },
+        'android-apps': {
+          badge: 'Google Play Developer • Jara Apps M-NAGA',
+          title: 'Published Android Apps & Games',
+          summary: 'Designed, built, tested, and published native Android utility apps and games to Google Play under the Jara Apps M-NAGA profile.',
+          highlights: [
+            'Video to Audio Converter (Kotlin, FFmpegKit, Media3, Firebase, AdMob) with waveform/equalizer view and background conversion',
+            'All Data Recovery (Java, WorkManager, Glide, AdMob, JUnit, Espresso) with media scanning and secure FileProvider sharing',
+            'Published Android games Hexa Blast and Marble Blast with full Play Console release and update management'
+          ],
+          tags: ['Kotlin', 'Java', 'Native Android', 'FFmpegKit', 'Media3', 'WorkManager', 'Firebase', 'AdMob'],
+          url: 'https://play.google.com/store/apps/developer?id=Jara+Apps+M-NAGA'
+        },
+        'acrebus': {
+          badge: 'Conversion Landing Page',
+          title: 'AcreBUS Landing Page & Analytics',
+          summary: 'Built a conversion-focused landing page featuring React Router navigation, UTM parameter tracking, and direct WhatsApp lead generation flows.',
+          highlights: [
+            'Optimized assets with WebP compression and semantic markup, improving page load speed by 35%',
+            'Integrated Meta Pixel and Google Analytics custom event tracking to measure live marketing campaign performance'
+          ],
+          tags: ['React 19', 'TypeScript', 'Vite', 'CSS3', 'Google Analytics', 'Meta Pixel'],
+          url: 'https://acrebus.com/advertise-property'
+        }
+      };
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
+      const accordionItems = document.querySelectorAll('#skillsAccordion .accordion-item');
+      accordionItems.forEach((item) => {
+        const trigger = item.querySelector('.accordion-trigger');
+        const icon = item.querySelector('.accordion-icon');
+        if (!trigger || !icon) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          accordionItems.forEach((other) => {
+            other.setAttribute('data-open', 'false');
+            const otherBtn = other.querySelector('.accordion-trigger');
+            const otherIcon = other.querySelector('.accordion-icon');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            if (otherIcon) otherIcon.textContent = '+';
+          });
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+            icon.innerHTML = '&minus;';
+          }
+        });
+      });
+
+      const revealEls = document.querySelectorAll('.reveal');
+      const toolkitBars = document.querySelectorAll('.toolkit-fill');
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        const toolkitSection = document.getElementById('toolkit');
+        if (toolkitSection) {
+          const barObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                toolkitBars.forEach((bar, idx) => {
+                  setTimeout(() => {
+                    bar.style.width = bar.getAttribute('data-width') || '85%';
+                  }, idx * 70);
+                });
+                barObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15 });
+          barObserver.observe(toolkitSection);
+        }
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+        toolkitBars.forEach((bar) => {
+          bar.style.width = bar.getAttribute('data-width') || '85%';
+        });
+      }
+
+      const projectModal = document.getElementById('projectModal');
+      const closeProjectBtn = document.getElementById('closeProjectModal');
+      const projectInquireBtn = document.getElementById('projectModalInquireBtn');
+      const projectLiveLink = document.getElementById('projectModalLiveLink');
+
+      function openProjectModal(projectId) {
+        const data = PROJECTS[projectId];
+        if (!data || !projectModal) return;
+        document.getElementById('projectModalBadge').textContent = data.badge;
+        document.getElementById('projectModalTitle').textContent = data.title;
+        document.getElementById('projectModalSummary').textContent = data.summary;
+
+        const list = document.getElementById('projectModalHighlights');
+        list.innerHTML = data.highlights
+          .map((item) => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#1E2BFF] mt-2.5 shrink-0"></span><span>${item}</span></li>`)
+          .join('');
+
+        const tagsWrap = document.getElementById('projectModalTags');
+        tagsWrap.innerHTML = data.tags
+          .map((tag) => `<span class="text-xs font-medium bg-[#F5F5F7] text-[#111111] px-3 py-1 rounded-full">${tag}</span>`)
+          .join('');
+
+        if (projectLiveLink) {
+          if (data.url) {
+            projectLiveLink.href = data.url;
+            projectLiveLink.classList.remove('hidden');
+          } else {
+            projectLiveLink.classList.add('hidden');
+          }
+        }
+
+        projectModal.classList.add('open');
+      }
+
+      function closeProjectModal() {
+        if (projectModal) projectModal.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-project-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openProjectModal(btn.getAttribute('data-project-id'));
+        });
+      });
+
+      if (closeProjectBtn) closeProjectBtn.addEventListener('click', closeProjectModal);
+      if (projectModal) {
+        projectModal.addEventListener('click', (e) => {
+          if (e.target === projectModal) closeProjectModal();
+        });
+      }
+
+      const contactModal = document.getElementById('contactModal');
+      const closeContactBtn = document.getElementById('closeContactModal');
+      const contactForm = document.getElementById('contactForm');
+
+      function openContactModal() {
+        if (contactModal) contactModal.classList.add('open');
+      }
+
+      function closeContactModal() {
+        if (contactModal) contactModal.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-open-contact]').forEach((btn) => {
+        btn.addEventListener('click', openContactModal);
+      });
+
+      if (projectInquireBtn) {
+        projectInquireBtn.addEventListener('click', () => {
+          closeProjectModal();
+          openContactModal();
+        });
+      }
+
+      if (closeContactBtn) closeContactBtn.addEventListener('click', closeContactModal);
+      if (contactModal) {
+        contactModal.addEventListener('click', (e) => {
+          if (e.target === contactModal) closeContactModal();
+        });
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('senderName');
+          const visitor = nameInput ? nameInput.value.trim() : 'Friend';
+          contactForm.reset();
+          closeContactModal();
+          showToast(`Thanks ${visitor}! Message preview received.`);
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          closeContactModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
