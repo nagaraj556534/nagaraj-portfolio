@@ -183,6 +183,74 @@
       transform: scale(1.06);
     }
 
+    /* Option 3: E & J Global Side-by-Side Hover-Expand Split */
+    .ej-split-stage {
+      display: flex;
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      background: #F5F1EB;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ej-split-pane {
+      position: relative;
+      flex: 1 1 50%;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      transition: flex-basis 0.55s cubic-bezier(0.22, 1, 0.36, 1), flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .ej-split-pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left top;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), object-position 0.45s ease;
+    }
+
+    .ej-split-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.28);
+      z-index: 5;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .ej-split-stage[data-active="left"] .ej-pane-left {
+      flex: 1 0 100%;
+    }
+    .ej-split-stage[data-active="left"] .ej-pane-left img {
+      object-position: center top;
+    }
+    .ej-split-stage[data-active="left"] .ej-pane-right {
+      flex: 0 0 0%;
+      opacity: 0;
+    }
+
+    .ej-split-stage[data-active="right"] .ej-pane-right {
+      flex: 1 0 100%;
+    }
+    .ej-split-stage[data-active="right"] .ej-pane-right img {
+      object-position: center top;
+    }
+    .ej-split-stage[data-active="right"] .ej-pane-left {
+      flex: 0 0 0%;
+      opacity: 0;
+    }
+
+    .ej-split-stage[data-active="left"] .ej-split-divider,
+    .ej-split-stage[data-active="right"] .ej-split-divider {
+      opacity: 0;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .lanyard-animate,
       .marquee-track {
@@ -353,6 +421,9 @@
             <img src="./assets/acrebus-logo.png" alt="AcreBUS" class="h-8 sm:h-10 w-auto object-contain" />
             <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Thirumana Maalai</span>
             <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Stay Booking Portal</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Pawan Park</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">E &amp; J Global</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">BuildTrack</span>
             <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Jara Apps M-NAGA</span>
           </div>
           <!-- Set 2 -->
@@ -361,6 +432,9 @@
             <img src="./assets/acrebus-logo.png" alt="" class="h-8 sm:h-10 w-auto object-contain" />
             <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Thirumana Maalai</span>
             <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Stay Booking Portal</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Pawan Park</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">E &amp; J Global</span>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#111111]/75">BuildTrack</span>
             <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-[#111111]/75">Jara Apps M-NAGA</span>
           </div>
         </div>
@@ -418,7 +492,60 @@
           </a>
         </article>
 
-        <!-- 2. AcreBUS Landing Page -->
+        <!-- 2. E & J Global Realtors & Admin Workspace (Side-by-Side Hover-Expand Split) -->
+        <article class="reveal flex flex-col items-center">
+          <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#1C1917] via-[#44403C] to-[#D6CCC2] p-5 sm:p-8 pb-28 sm:pb-32">
+            <div class="project-shot-wrap shadow-2xl">
+              <div id="ejSplitStage" class="ej-split-stage" data-active="none">
+                <div class="ej-split-pane ej-pane-left">
+                  <img src="./assets/proj-ej-website.jpg" alt="E &amp; J Global Realtors Public Website" />
+                  <span class="pointer-events-none absolute top-3 left-3 bg-black/65 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full">Website</span>
+                </div>
+                <div class="ej-split-divider" aria-hidden="true"></div>
+                <div class="ej-split-pane ej-pane-right">
+                  <img src="./assets/proj-ej-admin.jpg" alt="E &amp; J Global Admin Workspace" />
+                  <span class="pointer-events-none absolute top-3 right-3 bg-black/65 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full">Admin Portal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 bg-white/95 backdrop-blur-md rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg border border-black/[0.05]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#F5F1EB] text-[#1C1917] flex items-center justify-center shrink-0 border border-black/[0.08]">
+                  <i data-lucide="building-2" class="w-6 h-6"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-[#111111] truncate">
+                    E &amp; J Global Realtors &amp; Admin
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#666666] line-clamp-2 mt-0.5">
+                    Cross-border real estate platform for India &amp; Singapore listings paired with a dedicated internal property admin workspace.
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-project-id="ej-global" aria-label="View E and J Global Realtors details" class="w-11 h-11 rounded-full bg-[#F5F5F7] hover:bg-[#1E2BFF] text-[#111111] hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <a href="https://ej-global-review.vercel.app/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+              <span>Visit E &amp; J Global</span>
+              <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </span>
+            </a>
+            <a href="https://ej-global-review-rbh8.vercel.app/admin" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 bg-[#111111] hover:bg-[#27272A] text-white text-sm sm:text-base font-semibold pl-6 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(17,17,17,0.16)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+              <span>Admin Workspace</span>
+              <span class="w-9 h-9 rounded-full bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. AcreBUS Landing Page -->
         <article class="reveal flex flex-col items-center">
           <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#DBEAFE] via-[#E0F2FE] to-[#FEF3C7] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
             <div class="project-shot-wrap shadow-2xl">
@@ -453,7 +580,7 @@
           </a>
         </article>
 
-        <!-- 3. Published Android Apps -->
+        <!-- 4. Published Android Apps -->
         <article class="reveal flex flex-col items-center">
           <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#DCFCE7] via-[#E0F2FE] to-[#EEF2FF] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
             <div class="project-shot-wrap shadow-2xl">
@@ -490,7 +617,7 @@
           </a>
         </article>
 
-        <!-- 4. Thirumana Maalai -->
+        <!-- 5. Thirumana Maalai -->
         <article class="reveal flex flex-col items-center">
           <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#FB7185] via-[#F43F5E] to-[#A855F7] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
             <div class="project-shot-wrap shadow-2xl">
@@ -525,7 +652,7 @@
           </a>
         </article>
 
-        <!-- 5. Stay Booking Portal -->
+        <!-- 6. Stay Booking Portal -->
         <article class="reveal flex flex-col items-center">
           <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#064E3B] via-[#0F766E] to-[#38BDF8] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
             <div class="project-shot-wrap shadow-2xl">
@@ -554,6 +681,76 @@
 
           <a href="https://stay-booking-portal.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-5 group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
             <span>Visit Stay Booking Portal</span>
+            <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </article>
+
+        <!-- 7. Pawan Park Hotel Rooms -->
+        <article class="reveal flex flex-col items-center">
+          <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#4C0519] via-[#881337] to-[#D97757] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
+            <div class="project-shot-wrap shadow-2xl">
+              <img src="./assets/proj-pawanpark.jpg" alt="Pawan Park Hotel Rooms Website" class="project-shot-img w-full h-auto block object-cover" />
+            </div>
+
+            <div class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 bg-white/95 backdrop-blur-md rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg border border-black/[0.05]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#FFE4E6] text-[#881337] flex items-center justify-center shrink-0 border border-black/[0.06]">
+                  <i data-lucide="bed-double" class="w-6 h-6"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-[#111111] truncate">
+                    Pawan Park Hotel Rooms
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#666666] line-clamp-2 mt-0.5">
+                    Hotel room showcase &amp; booking website in Sathuvachari, Vellore with tariffs, availability search, amenities, and stay inquiries.
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-project-id="pawan-park" aria-label="View Pawan Park Hotel Rooms details" class="w-11 h-11 rounded-full bg-[#F5F5F7] hover:bg-[#1E2BFF] text-[#111111] hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <a href="https://rbh-pawan-park-hotel-rooms.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-5 group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+            <span>Visit Pawan Park Hotel</span>
+            <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </a>
+        </article>
+
+        <!-- 8. BuildTrack (Supabase) -->
+        <article class="reveal flex flex-col items-center">
+          <div class="project-card-stage group relative w-full rounded-[34px] overflow-hidden border border-black/[0.06] shadow-[0_14px_40px_rgba(17,17,17,0.08)] bg-gradient-to-br from-[#0B192C] via-[#1E3A5F] to-[#F59E0B] p-5 sm:p-8 pb-28 sm:pb-32 cursor-pointer">
+            <div class="project-shot-wrap shadow-2xl">
+              <img src="./assets/proj-buildtrack.jpg" alt="BuildTrack Supabase Construction Portal" class="project-shot-img w-full h-auto block object-cover" />
+            </div>
+
+            <div class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 bg-white/95 backdrop-blur-md rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg border border-black/[0.05]">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-full bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0 border border-black/[0.06]">
+                  <i data-lucide="hard-hat" class="w-6 h-6"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-[#111111] truncate">
+                    BuildTrack (Supabase)
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#666666] line-clamp-2 mt-0.5">
+                    House construction tracking &amp; customer portal by Imagix Creatives with daily site photos, payment balances, and private client access.
+                  </p>
+                </div>
+              </div>
+              <button type="button" data-project-id="buildtrack" aria-label="View BuildTrack details" class="w-11 h-11 rounded-full bg-[#F5F5F7] hover:bg-[#1E2BFF] text-[#111111] hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <a href="https://buildtrack-supabase.vercel.app/" target="_blank" rel="noopener noreferrer" class="mt-5 group inline-flex items-center gap-4 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm sm:text-base font-semibold pl-7 pr-2 py-2 rounded-full shadow-[0_8px_22px_rgba(30,43,255,0.25)] transition-all hover:-translate-y-0.5 min-h-[52px]">
+            <span>Visit BuildTrack</span>
             <span class="w-9 h-9 rounded-full bg-white text-[#1E2BFF] flex items-center justify-center shrink-0">
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </span>
@@ -1132,10 +1329,16 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06]">
-        <a id="projectModalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E2BFF] hover:underline">
-          <span>Open Live Link</span>
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-        </a>
+        <div class="flex flex-wrap items-center gap-4">
+          <a id="projectModalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E2BFF] hover:underline">
+            <span>Open Live Link</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+          <a id="projectModalSecondaryLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111] hover:text-[#1E2BFF] hover:underline">
+            <span id="projectModalSecondaryLabel">Admin Workspace</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
         <button type="button" id="projectModalInquireBtn" class="inline-flex items-center gap-2 bg-[#1E2BFF] hover:bg-[#1420D6] text-white text-sm font-semibold px-6 py-3.5 rounded-full min-h-[46px] ml-auto">
           <span>Ask About Similar Work</span>
           <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
@@ -1260,6 +1463,41 @@
           ],
           tags: ['React 19', 'TypeScript', 'Vite', 'CSS3', 'Google Analytics', 'Meta Pixel'],
           url: 'https://acrebus.com/advertise-property'
+        },
+        'pawan-park': {
+          badge: 'Hospitality & Booking Web App',
+          title: 'Pawan Park — A/C & Non A/C Rooms, Vellore',
+          summary: 'Built a dedicated hospitality website and booking inquiry portal for Pawan Park in Sathuvachari, Vellore, tailored for CMC Vellore, VIT visitors, and family stays.',
+          highlights: [
+            'Showcased Deluxe A/C Double, Executive A/C Twin, and Family 4-Bed Suite categories with clear tariff views and room amenities',
+            'Implemented interactive check-in/check-out availability search, guest and room-type filters, booking management, and direct stay inquiry flows'
+          ],
+          tags: ['Responsive Web App', 'Room Booking UI', 'Availability Search', 'Vercel'],
+          url: 'https://rbh-pawan-park-hotel-rooms.vercel.app/'
+        },
+        'ej-global': {
+          badge: 'Real Estate Platform + Admin Workspace',
+          title: 'E & J Global Realtors & Internal Admin Portal',
+          summary: 'Developed an editorial cross-border real estate brokerage website for India and Singapore residential listings alongside a dedicated team admin workspace.',
+          highlights: [
+            'Designed destination-based property discovery (India, Singapore, Dubai coming soon) with city, neighbourhood, and property-type filters plus saved listings',
+            'Built a companion role-protected Admin Workspace (/admin) structured for Overview, Properties, Enquiries, Content, Settings, and Access management'
+          ],
+          tags: ['Real Estate Web App', 'Admin Workspace', 'Property Filtering', 'Vercel'],
+          url: 'https://ej-global-review.vercel.app/',
+          secondaryUrl: 'https://ej-global-review-rbh8.vercel.app/admin',
+          secondaryLabel: 'Open Admin Workspace'
+        },
+        'buildtrack': {
+          badge: 'Construction Progress & Client Portal',
+          title: 'BuildTrack (by Imagix Creatives)',
+          summary: 'Created a Supabase-powered house construction tracking and customer portal enabling builders to share structured project progress and payment clarity with homeowners.',
+          highlights: [
+            'Designed for chronological daily site work updates with construction site photos and transparent payment balance tracking',
+            'Implemented authenticated client access so each customer securely views only their own house construction project'
+          ],
+          tags: ['Supabase', 'Authentication', 'Client Portal', 'Construction Tracking', 'Vercel'],
+          url: 'https://buildtrack-supabase.vercel.app/'
         }
       };
 
@@ -1341,6 +1579,8 @@
       const closeProjectBtn = document.getElementById('closeProjectModal');
       const projectInquireBtn = document.getElementById('projectModalInquireBtn');
       const projectLiveLink = document.getElementById('projectModalLiveLink');
+      const projectSecondaryLink = document.getElementById('projectModalSecondaryLink');
+      const projectSecondaryLabel = document.getElementById('projectModalSecondaryLabel');
 
       function openProjectModal(projectId) {
         const data = PROJECTS[projectId];
@@ -1365,6 +1605,18 @@
             projectLiveLink.classList.remove('hidden');
           } else {
             projectLiveLink.classList.add('hidden');
+          }
+        }
+
+        if (projectSecondaryLink) {
+          if (data.secondaryUrl) {
+            projectSecondaryLink.href = data.secondaryUrl;
+            if (projectSecondaryLabel) {
+              projectSecondaryLabel.textContent = data.secondaryLabel || 'Admin Workspace';
+            }
+            projectSecondaryLink.classList.remove('hidden');
+          } else {
+            projectSecondaryLink.classList.add('hidden');
           }
         }
 
@@ -1435,6 +1687,39 @@
           closeContactModal();
         }
       });
+
+      // E & J Global Side-by-Side Hover-Expand Split (whichever side mouse is on expands to 100%)
+      const ejSplitStage = document.getElementById('ejSplitStage');
+      if (ejSplitStage) {
+        ejSplitStage.addEventListener('mousemove', (e) => {
+          const rect = ejSplitStage.getBoundingClientRect();
+          const ratio = (e.clientX - rect.left) / rect.width;
+          const current = ejSplitStage.getAttribute('data-active');
+          if (current === 'none') {
+            ejSplitStage.setAttribute('data-active', ratio < 0.5 ? 'left' : 'right');
+          } else if (current === 'left' && ratio > 0.78) {
+            ejSplitStage.setAttribute('data-active', 'right');
+          } else if (current === 'right' && ratio < 0.22) {
+            ejSplitStage.setAttribute('data-active', 'left');
+          }
+        });
+
+        ejSplitStage.addEventListener('mouseleave', () => {
+          ejSplitStage.setAttribute('data-active', 'none');
+        });
+
+        // Mobile / touch support: tap left or right side to expand, tap again to reset
+        ejSplitStage.addEventListener('click', (e) => {
+          const rect = ejSplitStage.getBoundingClientRect();
+          const ratio = (e.clientX - rect.left) / rect.width;
+          const current = ejSplitStage.getAttribute('data-active');
+          if (current === 'none') {
+            ejSplitStage.setAttribute('data-active', ratio < 0.5 ? 'left' : 'right');
+          } else {
+            ejSplitStage.setAttribute('data-active', 'none');
+          }
+        });
+      }
     })();
   </script>
 </body>
